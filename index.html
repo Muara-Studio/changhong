@@ -181,47 +181,95 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .all-tv{margin-top:20px;text-align:center}
 @media (max-width:900px){.panel{grid-template-columns:minmax(0,1fr);min-height:0}.p-media{padding:24px 20px;aspect-ratio:16/10}.p-media > img{width:100%;height:100%;object-fit:contain}.p-copy{padding:24px 20px 28px}}
 
-/* appliances */
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{background:var(--surface);border-radius:var(--r);display:flex;flex-direction:column;overflow:hidden}
-.c-media{height:300px;display:flex;align-items:center;justify-content:center;padding:28px}
-.c-media img{max-height:100%;width:auto;filter:drop-shadow(0 18px 20px rgba(0,0,0,.16))}
-.c-copy{padding:0 28px 28px;display:flex;flex-direction:column;gap:8px;flex:1}
-.c-copy .cat{color:var(--red-text);font-weight:600;font-size:var(--t-s)}
-.c-copy h3{font-size:var(--t-b);font-weight:650;line-height:1.35}
-.c-copy p{color:var(--ink-2);font-size:var(--t-s)}
-.c-ctas{display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap;margin-top:auto;padding-top:8px}
-@media (max-width:900px){.cards{grid-template-columns:1fr}.card{display:grid;grid-template-columns:40% 1fr;align-items:center}.c-media{height:220px;padding:20px}.c-copy{padding:20px 20px 20px 4px}}
-@media (max-width:420px){.card{grid-template-columns:36% 1fr}.c-media{height:190px;padding:14px}}
+/* tv section: room photo, then the chooser */
+.tvs{background:var(--surface);padding:88px 0 96px}
+.sec-h.c{flex-direction:column;align-items:center;text-align:center}
+.sec-h.c p{margin-left:auto;margin-right:auto;max-width:60ch}
+.tvs .sec-h h2,.big h2{font-size:var(--t-xl);line-height:1.05;letter-spacing:-.03em;font-weight:650}
+.life{margin:0;border-radius:var(--r);overflow:hidden;position:relative;background:#111}
+.life img{width:100%;aspect-ratio:21/10;object-fit:cover;object-position:60% 50%}
+.life figcaption,.big-media figcaption{position:absolute;left:16px;bottom:12px;font-size:var(--t-s);text-shadow:0 1px 3px rgba(0,0,0,.5);color:rgba(255,255,255,.82)}
+.chooser{margin-top:72px}
+.ch-h{font-size:var(--t-l);line-height:1.15;letter-spacing:-.02em;font-weight:650;margin-bottom:20px}
+@media (max-width:734px){.tvs{padding:56px 0 64px}.life img{aspect-ratio:4/3}.chooser{margin-top:48px}}
 
-/* service */
-.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.svc-i{border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:8px}
-.svc-i h3{font-size:var(--t-b);font-weight:650}
-.svc-i .big{display:inline-flex;align-items:center;min-height:48px;font-size:clamp(1.5rem,1.1rem + 1vw,2rem);white-space:nowrap;font-weight:650;letter-spacing:-.02em;line-height:1.15;text-decoration:none;color:var(--ink)}
-.svc-i .big:hover{color:var(--red-text)}
-.svc-i p{color:var(--ink-2);font-size:var(--t-s)}
-.svc-i ol{margin:0;padding-left:20px;color:var(--ink)}
-.svc-i .more{margin-top:auto}
-.svc-note{color:var(--ink-2);font-size:var(--t-s);margin-top:20px;max-width:80ch}
-@media (max-width:900px){.svc{grid-template-columns:1fr}}
+/* full-bleed category panels, alternating light and dark */
+.big{position:relative}
+.big-in{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);min-height:clamp(520px,72vh,720px)}
+.big.flip .big-copy{order:2}
+.big-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px;padding:72px clamp(24px,5vw,72px) 72px max(var(--gut),calc((100vw - var(--max))/2 + var(--gut)))}
+.big.flip .big-copy{padding:72px max(var(--gut),calc((100vw - var(--max))/2 + var(--gut))) 72px clamp(24px,5vw,72px)}
+.big .lede{font-size:clamp(1.125rem,1rem + .5vw,1.375rem);line-height:1.4;max-width:24ch;color:inherit}
+.nums{display:grid;grid-template-columns:repeat(3,auto);gap:0 32px;margin:8px 0 0;padding:20px 0 0;border-top:1px solid var(--k-line)}
+.nums div{display:flex;flex-direction:column-reverse}
+.nums dt{font-size:var(--t-s);color:var(--k-2)}
+.nums dd{margin:0;font-size:clamp(1.75rem,1.3rem + 1.4vw,2.5rem);font-weight:650;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.big .note{color:var(--k-2);font-size:var(--t-s);max-width:42ch}
+.big .note a{color:inherit;font-weight:600}
+.big .btn{margin-top:8px}
+.big-media{margin:0;position:relative;overflow:hidden;min-height:100%}
+.big-media > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pchip{position:absolute;right:20px;bottom:20px;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;border-radius:18px;background:rgba(255,255,255,.92);color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.pchip img{width:56px;height:56px;object-fit:contain}
+.pchip span{font-size:var(--t-s);line-height:1.35;color:var(--ink-2)}
+.pchip b{display:block;color:var(--ink);font-size:var(--t-s)}
+.big.cool{background:#eef1f5;--k-line:rgba(0,0,0,.12);--k-2:var(--ink-2)}
+.big.warm{background:#f4f1ec;--k-line:rgba(0,0,0,.12);--k-2:var(--ink-2)}
+.big.dark{background:var(--night);color:var(--on-night);--k-line:rgba(255,255,255,.16);--k-2:var(--on-night-2)}
+.btn-light{background:#fff;color:var(--ink)}
+.btn-light:hover{background:#e8e8ed}
+#tv-100 .big-media > img{object-position:35% 50%}
+#ac .big-media > img{object-position:55% 40%}
+#mesin-cuci .big-media > img{object-position:50% 60%}
+@media (max-width:899px){
+  .big-in{grid-template-columns:minmax(0,1fr);min-height:0}
+  .big .big-copy,.big.flip .big-copy{order:2;padding:40px var(--gut) 56px}
+  .big-media{order:1;aspect-ratio:4/3;min-height:0}
+  #mesin-cuci .big-media,#kulkas .big-media{aspect-ratio:1/1}
+  .nums{gap:0 20px}
+  .pchip{right:12px;bottom:12px}
+  .life figcaption,.big-media figcaption{display:none}
+}
 
-/* where to buy */
-.buy{background:var(--night);color:var(--on-night)}
-.buy .sec-h p{color:var(--on-night-2)}
-.stores{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.st-g{background:var(--night-2);border-radius:var(--r);padding:28px}
-.st-g h3{font-size:var(--t-b);font-weight:650;margin-bottom:8px}
-.st-g ul{list-style:none;margin:0;padding:0}
-.st-g li+li{border-top:1px solid rgba(255,255,255,.1)}
-.st-g a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;text-decoration:none;color:var(--on-night)}
-.st-g a span{color:var(--on-night-2);font-size:var(--t-s);display:flex;align-items:center;gap:4px;white-space:nowrap}
-.st-g a:hover b{text-decoration:underline;text-underline-offset:3px}
-.buy-help{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:16px;background:var(--night-2);border-radius:var(--r);padding:20px 28px}
-.buy-help p{color:var(--on-night-2)}
-.buy-help b{color:var(--on-night)}
-.buy-help .btn{color:var(--on-night)}
-@media (max-width:734px){.stores{grid-template-columns:1fr}.st-g,.buy-help{padding:20px}}
+/* needs */
+.needs{background:var(--paper)}
+.need-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.need-g a{position:relative;display:flex;flex-direction:column;gap:4px;min-height:112px;padding:20px 48px 20px 20px;border-radius:18px;background:var(--surface);text-decoration:none;transition:background-color .16s var(--ease)}
+.need-g b{font-size:var(--t-b);line-height:1.3}
+.need-g span{font-size:var(--t-s);color:var(--ink-2)}
+.need-g svg{position:absolute;right:16px;top:50%;margin-top:-10px;color:var(--ink-2);transition:transform .16s var(--ease)}
+@media (max-width:899px){.need-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.need-g a{min-height:104px;padding:16px 40px 16px 16px}.need-g svg{right:12px}}
+
+/* where to buy: showcase */
+.shop{background:var(--surface)}
+.lineup{width:min(760px,100%);margin:8px auto 0}
+.mk{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mk-i{background:var(--paper);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:4px}
+.mk-i h3{display:flex;align-items:center;gap:10px;font-size:clamp(1.25rem,1.1rem + .5vw,1.5rem);font-weight:650;letter-spacing:-.01em;margin-bottom:8px}
+.mk-i a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;border-top:1px solid var(--line);text-decoration:none;font-weight:600;font-size:var(--t-s)}
+.mk-i a svg{width:18px;height:18px;color:var(--ink-2);transition:transform .16s var(--ease)}
+.buy-help{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:12px;background:var(--paper);border-radius:var(--r);padding:20px 24px}
+.buy-help p{color:var(--ink-2)}
+.buy-help b{color:var(--ink)}
+@media (max-width:899px){.mk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.mk-i{padding:18px}}
+
+/* help band */
+.help{background:var(--night);color:var(--on-night)}
+.help .sec-h p{color:var(--on-night-2)}
+.help-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:24px;align-items:end;margin-bottom:16px}
+.help-top .sec-h{margin-bottom:0}
+.hot{background:var(--night-2);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.hot p{color:var(--on-night-2);font-size:var(--t-s)}
+.hot-n{font-size:clamp(1.75rem,1.3rem + 1.4vw,2.5rem);font-weight:650;letter-spacing:-.02em;text-decoration:none;line-height:1.2;white-space:nowrap}
+.hot .btn{margin-top:10px}
+.help-t{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.help-t a{display:flex;flex-direction:column;gap:6px;height:100%;padding:24px;border-radius:var(--r);background:var(--night-2);text-decoration:none;transition:background-color .16s var(--ease)}
+.help-t svg{color:var(--on-night-2);margin-bottom:6px}
+.help-t span{color:var(--on-night-2);font-size:var(--t-s)}
+.svc-note{color:var(--on-night-2);font-size:var(--t-s);margin-top:20px;max-width:80ch}
+@media (max-width:899px){.help-top,.help-t{grid-template-columns:minmax(0,1fr)}}
 
 /* footer */
 .foot{background:var(--surface);color:var(--ink-2);font-size:var(--t-s);padding:48px 0 32px}
@@ -237,17 +285,15 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
 
 /* polish: hover and press states */
 @media (hover:hover){
-  .card .c-media img{transition:transform .5s var(--ease)}
-  .card:hover .c-media img{transform:scale(1.03)}
-  .st-g a:hover{background:rgba(255,255,255,.05)}
-  .st-g a:hover svg{transform:translate(2px,-2px)}
+  .need-g a:hover{background:#ebebee}
+  .need-g a:hover svg{transform:translateX(3px)}
+  .mk-i a:hover{color:var(--red-text)}
+  .mk-i a:hover svg{transform:translate(2px,-2px);color:var(--red-text)}
+  .help-t a:hover{background:#232327}
   .tab:active,.dot:active,.sizes a:active{transform:scale(.97)}
 }
+.need-g a:active,.help-t a:active{transform:scale(.98)}
 .sizes a{transition:border-color .16s,transform .16s var(--ease)}
-.st-g a{margin:0 -12px;padding:0 12px;border-radius:12px;transition:background-color .16s}
-.st-g a svg{transition:transform .16s var(--ease)}
-#tv{padding-top:44px}
-@media (max-width:734px){#tv{padding-top:36px}}
 /* sticky buy bar (phones) */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;align-items:center;gap:10px;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid rgba(0,0,0,.08);transform:translateY(110%);transition:transform .32s var(--ease)}
 .bar.on{transform:none}
@@ -395,21 +441,25 @@ dialog::backdrop{background:rgba(10,10,12,.55)}
     </div>
   </section>
 
-  <section class="sec sec-s" id="tv" aria-labelledby="tv-h">
+  <section class="tvs" id="tv" aria-labelledby="tv-h">
     <div class="wrap">
-      <div class="sec-h">
-        <div>
-          <h2 id="tv-h">Pilih TV Changhong.</h2>
-          <p>Pilih lininya, lalu ukurannya. Semua memakai Google TV.</p>
-        </div>
+      <div class="sec-h c">
+        <h2 id="tv-h">TV Changhong.</h2>
+        <p>Dari kamar sampai ruang hiburan. Semua memakai Google TV.</p>
       </div>
+      <figure class="life">
+        <img src="img/life-tv-1400.webp" srcset="img/life-tv-800.webp 800w, img/life-tv-1400.webp 1400w, img/life-tv-2200.webp 2200w" sizes="(min-width: 1248px) 1200px, calc(100vw - 32px)" width="1400" height="1002" alt="TV Changhong lini F8T di ruang tamu dengan pemandangan gunung" loading="lazy" decoding="async">
+        <figcaption>Lini F8T PRO, 85 dan 98 inci. Foto: changhong.co.id</figcaption>
+      </figure>
+
+      <div class="chooser" id="pilih">
+      <h3 class="ch-h">Pilih lininya, lalu ukurannya.</h3>
       <div class="tabs" role="tablist" aria-label="Lini TV">
         <button class="tab" role="tab" id="t-qled" aria-controls="p-qled" aria-selected="true">QLED PRO</button>
         <button class="tab" role="tab" id="t-mini" aria-controls="p-mini" aria-selected="false" tabindex="-1">QD Mini LED</button>
         <button class="tab" role="tab" id="t-ultra" aria-controls="p-ultra" aria-selected="false" tabindex="-1">QLED Ultra</button>
         <button class="tab" role="tab" id="t-besar" aria-controls="p-besar" aria-selected="false" tabindex="-1">Layar besar</button>
       </div>
-
       <div class="panel" role="tabpanel" id="p-qled" aria-labelledby="t-qled">
         <div class="p-media"><div class="scale" role="img" aria-label="Perbandingan ukuran 43, 50 dan 55 inci">
           <figure style="width:29%"><img src="img/u55qm91-560.webp" width="560" height="358" alt="" loading="lazy" decoding="async"><figcaption>43 inci</figcaption></figure>
@@ -494,114 +544,159 @@ dialog::backdrop{background:rgba(10,10,12,.55)}
       </div>
 
       <p class="all-tv"><a class="more" href="https://changhong.co.id/product" target="_blank" rel="noopener">Lihat semua 43 model TV di katalog resmi<svg class="i"><use href="#i-chev"/></svg><span class="sr"> (buka di tab baru)</span></a></p>
-    </div>
-  </section>
-
-  <section class="sec" id="rumah" aria-labelledby="rumah-h">
-    <div class="wrap">
-      <div class="sec-h">
-        <div>
-          <h2 id="rumah-h">Juga untuk seisi rumah.</h2>
-          <p>AC, kulkas dan mesin cuci Changhong. Cek harga di toko resmi.</p>
-        </div>
-      </div>
-      <div class="cards">
-        <article class="card" id="ac">
-          <div class="c-media"><img src="img/ac-csc09rdx4a-320.webp" srcset="img/ac-csc09rdx4a-320.webp 320w, img/ac-csc09rdx4a-540.webp 540w" sizes="(max-width: 900px) 36vw, 300px" width="540" height="280" alt="AC Changhong CSC-09RDX4A" loading="lazy" decoding="async"></div>
-          <div class="c-copy">
-            <p class="cat">AC</p>
-            <h3>AC Low Watt 1 PK, <span class="nw">CSC-09RDX4A</span></h3>
-            <p>Daya listrik 696 W. Fast Cooling Turbo dan Self Clean.</p>
-            <div class="c-ctas"><button class="btn btn-red btn-sm" type="button" data-buy="app">Beli</button><a class="more" href="https://changhong.co.id/product/info/1873614483937710080" target="_blank" rel="noopener">Spesifikasi<svg class="i"><use href="#i-chev"/></svg><span class="sr"> (buka di tab baru)</span></a></div>
-          </div>
-        </article>
-        <article class="card" id="kulkas">
-          <div class="c-media"><img src="img/kulkas-fcd670nigb-260.webp" srcset="img/kulkas-fcd670nigb-260.webp 260w, img/kulkas-fcd670nigb-480.webp 480w" sizes="120px" width="260" height="630" alt="Kulkas Changhong FCD670NIGB Multi Door" loading="lazy" decoding="async"></div>
-          <div class="c-copy">
-            <p class="cat">Kulkas</p>
-            <h3>Kulkas Multi Door 515 L, FCD670NIGB</h3>
-            <p>Lebar hanya 60 cm. Smart Inverter dan Total No Frost.</p>
-            <div class="c-ctas"><button class="btn btn-red btn-sm" type="button" data-buy="app">Beli</button><a class="more" href="https://changhong.co.id/product/info/2107775999940231168" target="_blank" rel="noopener">Spesifikasi<svg class="i"><use href="#i-chev"/></svg><span class="sr"> (buka di tab baru)</span></a></div>
-          </div>
-        </article>
-        <article class="card" id="mesin-cuci">
-          <div class="c-media"><img src="img/cuci-front-420.webp" srcset="img/cuci-front-420.webp 420w, img/cuci-front-700.webp 700w" sizes="(max-width: 900px) 36vw, 200px" width="420" height="568" alt="Mesin cuci Changhong FWF1200S front loading" loading="lazy" decoding="async"></div>
-          <div class="c-copy">
-            <p class="cat">Mesin Cuci</p>
-            <h3>Front Loading 10 kg, FWF1200S</h3>
-            <p>Steam Wash, 16 program dan motor BLDC Inverter.</p>
-            <div class="c-ctas"><button class="btn btn-red btn-sm" type="button" data-buy="app">Beli</button><a class="more" href="https://changhong.co.id/product/info/1869315231853989888" target="_blank" rel="noopener">Spesifikasi<svg class="i"><use href="#i-chev"/></svg><span class="sr"> (buka di tab baru)</span></a></div>
-          </div>
-        </article>
       </div>
     </div>
   </section>
 
-  <section class="sec sec-s" id="layanan" aria-labelledby="layanan-h">
-    <div class="wrap">
-      <div class="sec-h">
-        <div>
-          <h2 id="layanan-h">Butuh bantuan? Hubungi kami langsung.</h2>
-          <p>Untuk klaim garansi TV, AC, kulkas, freezer dan mesin cuci.</p>
-        </div>
+  <section class="big dark" id="tv-100" aria-labelledby="h100">
+    <div class="big-in">
+      <div class="big-copy">
+        <h2 id="h100">100 inci. QD Mini LED.</h2>
+        <p class="lede">Changhong 100QM10 MAX sekarang ada di Indonesia.</p>
+        <dl class="nums">
+          <div><dt>Layar</dt><dd>100&Prime;</dd></div>
+          <div><dt>Resolusi</dt><dd>4K</dd></div>
+          <div><dt>Port</dt><dd>HDMI 2.1</dd></div>
+        </dl>
+        <p class="note">Local dimming dan Dolby Vision.</p>
+        <a class="btn btn-light" href="https://changhong.co.id/product/info/2020774060970147840" target="_blank" rel="noopener">Lihat 100QM10 MAX<svg class="i"><use href="#i-out"/></svg><span class="sr"> (buka di tab baru)</span></a>
       </div>
-      <div class="svc">
-        <div class="svc-i">
-          <h3>Hotline bebas pulsa</h3>
-          <a class="big" href="tel:08001958000">0800 1958 000</a>
-          <p>Telepon dari nomor mana pun, tanpa biaya.</p>
-        </div>
-        <div class="svc-i">
-          <h3>WhatsApp, khusus chat</h3>
-          <a class="big" href="https://wa.me/6281188026821" target="_blank" rel="noopener">0811 8802 6821<span class="sr"> (buka WhatsApp)</span></a>
-          <p>Kirim pesan. Nomor ini tidak menerima telepon.</p>
-        </div>
-        <div class="svc-i">
-          <h3>Siapkan untuk klaim garansi</h3>
-          <ol>
-            <li>Foto kartu garansi</li>
-            <li>Foto invoice pembelian</li>
-          </ol>
-          <a class="more" href="https://changhong.co.id/after-sale/warrantyDetail?id=1879749818682863618&amp;structIds=1845713285350662181" target="_blank" rel="noopener">Baca syarat klaim garansi<svg class="i"><use href="#i-chev"/></svg><span class="sr"> (buka di tab baru)</span></a>
-        </div>
-      </div>
-      <p class="svc-note">Garansi tidak berlaku untuk kerusakan dari luar, misalnya lembap, terkena air, patah, pecah atau bencana alam. Buku petunjuk produk ada di <a href="https://changhong.co.id/after-sale" target="_blank" rel="noopener">halaman layanan purnajual<span class="sr"> (buka di tab baru)</span></a>.</p>
+      <figure class="big-media">
+        <img src="img/life-100-1400.webp" srcset="img/life-100-800.webp 800w, img/life-100-1400.webp 1400w, img/life-100-2000.webp 2000w" sizes="(min-width: 900px) 58vw, 100vw" width="1400" height="822" alt="TV Changhong QD Mini LED 100 inci di acara peluncuran" loading="lazy" decoding="async">
+        <figcaption>Peluncuran TV QD Mini LED 100 inci. Foto: changhong.co.id</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="sec buy" id="beli" aria-labelledby="beli-h">
+  <section class="big cool" id="ac" aria-labelledby="ac-h">
+    <div class="big-in">
+      <div class="big-copy">
+        <h2 id="ac-h">AC Changhong.</h2>
+        <p class="lede">Kamar sejuk dengan daya listrik rendah.</p>
+        <dl class="nums">
+          <div><dt>Daya listrik</dt><dd>696 W</dd></div>
+          <div><dt>Kapasitas</dt><dd>1 PK</dd></div>
+          <div><dt>Refrigeran</dt><dd>R32</dd></div>
+        </dl>
+        <p class="note">AC Low Watt <span class="nw">CSC-09RDX4A</span>. Fast Cooling Turbo, Self Clean dan Anti Jamur. <a href="https://changhong.co.id/product/info/1873614483937710080" target="_blank" rel="noopener">Spesifikasi<span class="sr"> (buka di tab baru)</span></a></p>
+        <button class="btn btn-red" type="button" data-buy="app"><svg class="i"><use href="#i-bag"/></svg>Beli AC di toko resmi</button>
+      </div>
+      <figure class="big-media">
+        <img src="img/life-ac-1400.webp" srcset="img/life-ac-800.webp 800w, img/life-ac-1400.webp 1400w, img/life-ac-2000.webp 2000w" sizes="(min-width: 900px) 58vw, 100vw" width="1400" height="1106" alt="AC Changhong terpasang di kamar tidur yang terang" loading="lazy" decoding="async">
+        <figcaption>Foto: AC lini NVB, changhong.co.id</figcaption>
+        <div class="pchip"><img src="img/ac-csc09rdx4a-320.webp" width="320" height="166" alt="" loading="lazy" decoding="async"><span><b>CSC-09RDX4A</b>1 PK, 696 W</span></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="big dark flip" id="kulkas" aria-labelledby="kulkas-h">
+    <div class="big-in">
+      <div class="big-copy">
+        <h2 id="kulkas-h">Kulkas Changhong.</h2>
+        <p class="lede">Muat banyak, cukup untuk dapur yang sempit.</p>
+        <dl class="nums">
+          <div><dt>Kapasitas</dt><dd>515 L</dd></div>
+          <div><dt>Lebar</dt><dd>60 cm</dd></div>
+          <div><dt>Bunga es</dt><dd>No Frost</dd></div>
+        </dl>
+        <p class="note">Kulkas Multi Door FCD670NIGB. Smart Inverter dan Total No Frost. <a href="https://changhong.co.id/product/info/2107775999940231168" target="_blank" rel="noopener">Spesifikasi<span class="sr"> (buka di tab baru)</span></a></p>
+        <button class="btn btn-light" type="button" data-buy="app"><svg class="i"><use href="#i-bag"/></svg>Beli kulkas di toko resmi</button>
+      </div>
+      <figure class="big-media">
+        <img src="img/life-kulkas-1028.webp" srcset="img/life-kulkas-700.webp 700w, img/life-kulkas-1028.webp 1028w" sizes="(min-width: 900px) 58vw, 100vw" width="1028" height="877" alt="Kulkas Changhong Multi Door hitam di dapur modern" loading="lazy" decoding="async">
+        <figcaption>Foto: kulkas lini Multi Door, changhong.co.id</figcaption>
+        <div class="pchip"><img src="img/kulkas-fcd670nigb-260.webp" width="260" height="630" alt="" loading="lazy" decoding="async"><span><b>FCD670NIGB</b>515 L, lebar 60 cm</span></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="big warm" id="mesin-cuci" aria-labelledby="cuci-h">
+    <div class="big-in">
+      <div class="big-copy">
+        <h2 id="cuci-h">Mesin Cuci Changhong.</h2>
+        <p class="lede">Cucian banyak selesai dalam sekali cuci.</p>
+        <dl class="nums">
+          <div><dt>Kapasitas</dt><dd>10 kg</dd></div>
+          <div><dt>Putaran</dt><dd>1400 RPM</dd></div>
+          <div><dt>Program</dt><dd>16</dd></div>
+        </dl>
+        <p class="note">Front loading FWF1200S. Steam Wash dan motor BLDC Inverter. <a href="https://changhong.co.id/product/info/1869315231853989888" target="_blank" rel="noopener">Spesifikasi<span class="sr"> (buka di tab baru)</span></a></p>
+        <button class="btn btn-red" type="button" data-buy="app"><svg class="i"><use href="#i-bag"/></svg>Beli mesin cuci di toko resmi</button>
+      </div>
+      <figure class="big-media">
+        <img src="img/life-cuci-797.webp" width="797" height="876" alt="Mesin cuci Changhong front loading putih di ruangan yang terang" loading="lazy" decoding="async">
+        <figcaption>Foto: mesin cuci lini Steam Washing, changhong.co.id</figcaption>
+        <div class="pchip"><img src="img/cuci-front-420.webp" width="420" height="568" alt="" loading="lazy" decoding="async"><span><b>FWF1200S</b>10 kg, Steam Wash</span></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec needs" aria-labelledby="cari-h">
     <div class="wrap">
-      <div class="sec-h">
-        <div>
-          <h2 id="beli-h">Beli di toko resmi Changhong.</h2>
-          <p>Harga dan promo terbaru ada di masing-masing toko.</p>
-        </div>
+      <div class="sec-h"><h2 id="cari-h">Cari sesuai kebutuhan.</h2></div>
+      <ul class="need-g">
+        <li><a href="#pilih" data-tab="t-qled"><b>TV untuk kamar</b><span>QLED PRO, 43 inci</span><svg class="i"><use href="#i-chev"/></svg></a></li>
+        <li><a href="#pilih" data-tab="t-mini"><b>TV untuk ruang keluarga</b><span>QD Mini LED, 65 dan 75 inci</span><svg class="i"><use href="#i-chev"/></svg></a></li>
+        <li><a href="#pilih" data-tab="t-ultra"><b>TV untuk main game</b><span>QLED Ultra, panel 144 Hz</span><svg class="i"><use href="#i-chev"/></svg></a></li>
+        <li><a href="#tv-100"><b>Layar sebesar bioskop</b><span>QD Mini LED, 100 inci</span><svg class="i"><use href="#i-chev"/></svg></a></li>
+        <li><a href="#ac"><b>AC dengan daya rendah</b><span>1 PK, 696 W</span><svg class="i"><use href="#i-chev"/></svg></a></li>
+        <li><a href="#kulkas"><b>Kulkas untuk dapur sempit</b><span>Lebar 60 cm, 515 L</span><svg class="i"><use href="#i-chev"/></svg></a></li>
+        <li><a href="#mesin-cuci"><b>Cucian keluarga</b><span>Front loading, 10 kg</span><svg class="i"><use href="#i-chev"/></svg></a></li>
+        <li><a href="#layanan"><b>Klaim garansi</b><span>Hotline dan WhatsApp</span><svg class="i"><use href="#i-chev"/></svg></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec shop" id="beli" aria-labelledby="beli-h">
+    <div class="wrap">
+      <div class="sec-h c">
+        <h2 id="beli-h">Beli di toko resmi Changhong.</h2>
+        <p>Harga, promo dan stok terbaru ada di toko resmi.</p>
       </div>
-      <div class="stores">
-        <div class="st-g">
-          <h3>TV</h3>
-          <ul>
-            <li><a href="https://shopee.co.id/changhongofficial" target="_blank" rel="noopener"><b>Shopee TV Official Store</b><span>Buka toko<svg class="i"><use href="#i-out"/></svg></span></a></li>
-            <li><a href="https://s.lazada.co.id/s.ErRAf" target="_blank" rel="noopener"><b>Lazada TV Official Store</b><span>Buka toko<svg class="i"><use href="#i-out"/></svg></span></a></li>
-            <li><a href="https://vt.tiktok.com/ZS6RgwLQw/?page=Mall" target="_blank" rel="noopener"><b>TikTok Shop Changhong Official</b><span>Buka toko<svg class="i"><use href="#i-out"/></svg></span></a></li>
-          </ul>
-        </div>
-        <div class="st-g">
-          <h3>AC, kulkas dan mesin cuci</h3>
-          <ul>
-            <li><a href="https://shopee.co.id/changhonghomeappliance" target="_blank" rel="noopener"><b>Shopee Home Appliance</b><span>Buka toko<svg class="i"><use href="#i-out"/></svg></span></a></li>
-            <li><a href="https://s.lazada.co.id/s.ErjbL" target="_blank" rel="noopener"><b>Lazada Home Appliance</b><span>Buka toko<svg class="i"><use href="#i-out"/></svg></span></a></li>
-            <li><a href="https://www.tokopedia.com/changhong-1" target="_blank" rel="noopener"><b>Tokopedia Home Appliance</b><span>Buka toko<svg class="i"><use href="#i-out"/></svg></span></a></li>
-            <li><a href="https://vt.tiktok.com/ZS6RgwLQw/?page=Mall" target="_blank" rel="noopener"><b>TikTok Shop Changhong Official</b><span>Buka toko<svg class="i"><use href="#i-out"/></svg></span></a></li>
-          </ul>
-        </div>
-      </div>
+      <img class="lineup" src="img/lineup-1200.webp" srcset="img/lineup-700.webp 700w, img/lineup-1200.webp 1200w" sizes="(min-width: 1000px) 880px, 92vw" width="1200" height="649" alt="Kulkas, TV, AC dan mesin cuci Changhong berjajar" loading="lazy" decoding="async">
+      <ul class="mk">
+        <li class="mk-i"><h3>Shopee</h3>
+          <a href="https://shopee.co.id/changhongofficial" target="_blank" rel="noopener">TV Official Store<svg class="i"><use href="#i-out"/></svg></a>
+          <a href="https://shopee.co.id/changhonghomeappliance" target="_blank" rel="noopener">Home Appliance<svg class="i"><use href="#i-out"/></svg></a></li>
+        <li class="mk-i"><h3>Lazada</h3>
+          <a href="https://s.lazada.co.id/s.ErRAf" target="_blank" rel="noopener">TV Official Store<svg class="i"><use href="#i-out"/></svg></a>
+          <a href="https://s.lazada.co.id/s.ErjbL" target="_blank" rel="noopener">Home Appliance<svg class="i"><use href="#i-out"/></svg></a></li>
+        <li class="mk-i"><h3>Tokopedia</h3>
+          <a href="https://www.tokopedia.com/changhong-1" target="_blank" rel="noopener">Home Appliance<svg class="i"><use href="#i-out"/></svg></a></li>
+        <li class="mk-i"><h3>TikTok Shop</h3>
+          <a href="https://vt.tiktok.com/ZS6RgwLQw/?page=Mall" target="_blank" rel="noopener">Changhong Official<svg class="i"><use href="#i-out"/></svg></a></li>
+      </ul>
       <div class="buy-help">
         <p><b>Masih ragu memilih?</b> Tanya tim Changhong lewat WhatsApp.</p>
         <a class="btn btn-line" href="https://wa.me/6281188026821" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>Chat WhatsApp<span class="sr"> (buka WhatsApp)</span></a>
       </div>
     </div>
   </section>
+
+  <section class="sec help" id="layanan" aria-labelledby="layanan-h">
+    <div class="wrap">
+      <div class="help-top">
+        <div class="sec-h">
+          <div>
+            <h2 id="layanan-h">Butuh bantuan? Kami di sini.</h2>
+            <p>Untuk klaim garansi TV, AC, kulkas, freezer dan mesin cuci.</p>
+          </div>
+        </div>
+        <div class="hot">
+          <p>Layanan pelanggan, bebas pulsa</p>
+          <a class="hot-n" href="tel:08001958000">0800 1958 000</a>
+          <a class="btn btn-red" href="tel:08001958000"><svg class="i"><use href="#i-phone"/></svg>Telepon sekarang</a>
+        </div>
+      </div>
+      <ul class="help-t">
+        <li><a href="https://wa.me/6281188026821" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg><b>WhatsApp 0811 8802 6821</b><span>Khusus chat. Nomor ini tidak menerima telepon.</span><span class="sr"> (buka WhatsApp)</span></a></li>
+        <li><a href="https://changhong.co.id/after-sale/warrantyDetail?id=1879749818682863618&amp;structIds=1845713285350662181" target="_blank" rel="noopener"><svg class="i"><use href="#i-chev"/></svg><b>Klaim garansi</b><span>Siapkan foto kartu garansi dan invoice pembelian.</span><span class="sr"> (buka di tab baru)</span></a></li>
+        <li><a href="https://changhong.co.id/after-sale" target="_blank" rel="noopener"><svg class="i"><use href="#i-chev"/></svg><b>Buku petunjuk</b><span>Ada di halaman layanan purnajual.</span><span class="sr"> (buka di tab baru)</span></a></li>
+      </ul>
+      <p class="svc-note">Garansi tidak berlaku untuk kerusakan dari luar, misalnya lembap, terkena air, patah, pecah atau bencana alam.</p>
+    </div>
+  </section>
+
 </main>
 
 <footer class="foot">
@@ -698,12 +793,13 @@ dialog::backdrop{background:rgba(10,10,12,.55)}
 (function(){
   var d=document;
   // tabs
-  var tabs=[].slice.call(d.querySelectorAll('[role=tab]'));
+  var tabs=[].slice.call(d.querySelectorAll('.tabs [role=tab]'));
   function sel(t,focus){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;d.getElementById(x.getAttribute('aria-controls')).hidden=!on});if(focus)t.focus();t.scrollIntoView({block:'nearest',inline:'nearest'})}
   tabs.forEach(function(t,i){
     t.addEventListener('click',function(){sel(t)});
     t.addEventListener('keydown',function(e){var k=e.key,n=null;if(k==='ArrowRight')n=tabs[(i+1)%tabs.length];if(k==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];if(k==='Home')n=tabs[0];if(k==='End')n=tabs[tabs.length-1];if(n){e.preventDefault();sel(n,true)}});
   });
+  [].forEach.call(d.querySelectorAll('[data-tab]'),function(a){a.addEventListener('click',function(){sel(d.getElementById(a.getAttribute('data-tab')))})});
   // dialogs
   var buy=d.getElementById('buy'),menu=d.getElementById('menu'),opener=null;
   function open(dlg,btn){opener=btn;if(menu.open&&dlg!==menu)menu.close();dlg.showModal()}
